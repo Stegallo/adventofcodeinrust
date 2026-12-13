@@ -15,8 +15,9 @@ puzzle. It mirrors the approach of the
 
 ## How to run
 
-All commands are run from the `y_2026/` directory (the input files are looked
-up relative to it).
+All commands are run from the **repository root** (the root `Cargo.toml` is a
+workspace whose default member is `y_2026`). Input files are found relative to
+the crate folder, so the working directory does not matter.
 
 ```sh
 cargo run --release -- --day 1          # your real puzzle input
@@ -40,8 +41,8 @@ cargo test
 
 | File | Tracked in git? | Content |
 |---|---|---|
-| `input_dayN.txt` | **No** (git-ignored) | Your personal puzzle input. AoC asks that inputs are not shared. Download it from the puzzle page and save it here. |
-| `input_dayN_test.txt` | Yes | The small example from the puzzle text. |
+| `y_2026/input_dayN.txt` | **No** (git-ignored) | Your personal puzzle input. AoC asks that inputs are not shared. Download it from the puzzle page and save it here. |
+| `y_2026/input_dayN_test.txt` | **No** (git-ignored) | The small example from the puzzle text, used by `--test`. Optional: the same example is asserted by the inline tests in `dayN.rs`, which are tracked. |
 
 ## Principles
 
@@ -79,7 +80,7 @@ cargo test
        run("sol 2", dayN::part2, &input);
    }
    ```
-3. Save the example as `input_dayN_test.txt` and your input as `input_dayN.txt`.
+3. Save the example as `y_2026/input_dayN_test.txt` and your input as `y_2026/input_dayN.txt` (both git-ignored).
 4. Write the example test, implement, run the quality gates.
 5. Add the day to the table in the root `README.md`.
 

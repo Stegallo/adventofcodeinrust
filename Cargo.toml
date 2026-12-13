@@ -1,0 +1,8 @@
+# Workspace root, so that cargo commands can be run from the repo root.
+# Only the 2026 crate is a member (and the default one): the older
+# per-day crates for 2015 and 2022 are standalone and excluded.
+[workspace]
+resolver = "2"
+members = ["y_2026"]
+default-members = ["y_2026"]
+exclude = ["y_2015/day1", "y_2022/day1"]

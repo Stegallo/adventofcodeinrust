@@ -14,6 +14,3 @@ Cargo.lock
 *.pdb
 
 input_day*
-
-# ...but keep the small puzzle-example inputs under version control
-!input_day*_test.txt

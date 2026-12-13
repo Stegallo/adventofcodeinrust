@@ -1,6 +1,6 @@
 //! Advent of Code 2026 runner.
 //!
-//! Usage (from the `y_2026` directory):
+//! Usage (from the repository root; any directory inside the repo works):
 //!   cargo run --release -- --day 1            # real puzzle input
 //!   cargo run --release -- --day 1 --test     # the puzzle's example input
 //!
@@ -14,11 +14,14 @@ use std::time::Instant;
 
 /// Read the raw puzzle text for `day` (the `_test` file when `test` is set).
 ///
+/// The files live in this crate's folder (`y_2026/`), found via
+/// `CARGO_MANIFEST_DIR` so the program works from any working directory.
+///
 /// Each day receives the text as a plain `&str` and parses it itself: parsing
 /// is a core part of the exercise, so it stays visible in the day's file.
 fn read_input(day: u32, test: bool) -> String {
     let suffix = if test { "_test" } else { "" };
-    let path = format!("input_day{day}{suffix}.txt");
+    let path = format!("{}/input_day{day}{suffix}.txt", env!("CARGO_MANIFEST_DIR"));
     let text =
         std::fs::read_to_string(&path).unwrap_or_else(|err| panic!("cannot read {path}: {err}"));
     // Drop the trailing newline(s) so `lines()` / `split("\n\n")` behave.
