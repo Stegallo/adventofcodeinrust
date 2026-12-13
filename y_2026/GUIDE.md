@@ -9,19 +9,21 @@ puzzle. It mirrors the approach of the
 
 | Read this | Why |
 |---|---|
-| `src/day1.rs` | The model day file: docstring, small functions, comments explaining *why*, inline tests. Start here. |
-| `src/main.rs` | The plumbing (input reading, argument parsing, timing, dispatch). Skim it once, then ignore it. |
+| `y_2026/day1.rs` | The model day file: docstring, small functions, comments explaining *why*, inline tests. Start here. |
+| `y_2026/mod.rs` | The year's table of contents: which days exist and how each is run. |
+| `src/main.rs` | The plumbing (input reading, argument parsing, timing, year dispatch). Skim it once, then ignore it. |
 | `Cargo.toml` | Intentionally tiny: no dependencies. |
 
 ## How to run
 
-All commands are run from the **repository root** (the root `Cargo.toml` is a
-workspace whose default member is `y_2026`). Input files are found relative to
-the crate folder, so the working directory does not matter.
+All commands are run from the **repository root**, where one runner crate
+(`aoc`) handles every year, like the Python repo's `--year` / `--day` options.
+Input files are found relative to the crate, so the working directory does not
+matter.
 
 ```sh
-cargo run --release -- --day 1          # your real puzzle input
-cargo run --release -- --day 1 --test   # the example from the puzzle text
+cargo run --release -- --year 2026 --day 1          # your real puzzle input
+cargo run --release -- --year 2026 --day 1 --test   # the example from the puzzle text
 cargo test                              # check the examples with assertions
 cargo test day1                         # only one day's tests
 ```
@@ -72,14 +74,17 @@ cargo test
 
 ## Adding a new day
 
-1. Create `src/dayN.rs` with `part1` / `part2` (copy `day1.rs` as a template).
-2. In `src/main.rs`, add `mod dayN;` and a `match` arm:
+1. Create `y_2026/dayN.rs` with `part1` / `part2` (copy `day1.rs` as a template).
+2. In `y_2026/mod.rs`, add `mod dayN;` and a `match` arm in `run`:
    ```rust
    N => {
-       run("sol 1", dayN::part1, &input);
-       run("sol 2", dayN::part2, &input);
+       crate::run_part("sol 1", dayN::part1, input);
+       crate::run_part("sol 2", dayN::part2, input);
    }
    ```
+
+(A new year works the same way: a new `y_YYYY/` folder with a `mod.rs`, plus
+one `#[path]` module line and one `match` arm in `src/main.rs`.)
 3. Save the example as `y_2026/input_dayN_test.txt` and your input as `y_2026/input_dayN.txt` (both git-ignored).
 4. Write the example test, implement, run the quality gates.
 5. Add the day to the table in the root `README.md`.

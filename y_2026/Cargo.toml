@@ -1,6 +1,0 @@
-[package]
-name = "y_2026"
-version = "0.1.0"
-edition = "2021"
-
-# std-only on purpose: no dependencies until a puzzle really needs one.

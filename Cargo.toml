@@ -1,8 +1,12 @@
-# Workspace root, so that cargo commands can be run from the repo root.
-# Only the 2026 crate is a member (and the default one): the older
-# per-day crates for 2015 and 2022 are standalone and excluded.
+# One runner crate for every year: `cargo run --release -- --year 2026 --day 1`.
+# The puzzle solutions live in the `y_YYYY/` folders next to this file.
+# The older standalone per-day crates (2015, 2022) are excluded.
+[package]
+name = "aoc"
+version = "0.1.0"
+edition = "2021"
+
+# std-only on purpose: no dependencies until a puzzle really needs one.
+
 [workspace]
-resolver = "2"
-members = ["y_2026"]
-default-members = ["y_2026"]
 exclude = ["y_2015/day1", "y_2022/day1"]
