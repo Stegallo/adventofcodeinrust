@@ -9,8 +9,9 @@ puzzle. It mirrors the approach of the
 
 | Read this | Why |
 |---|---|
-| `y_2026/day1.rs` | The model day file: docstring, small functions, comments explaining *why*, inline tests. Start here. |
-| `y_2026/mod.rs` | The year's table of contents: which days exist and how each is run. |
+| `src/y_2026/day1.rs` | The model day file: docstring, small functions, comments explaining *why*, inline tests. Start here. |
+| `src/y_1900/day0.rs` | The **template** for a new day (a fake year, compiled and tested so it never goes stale). |
+| `src/y_2026/mod.rs` | The year's table of contents: which days exist and how each is run. |
 | `src/main.rs` | The plumbing (input reading, argument parsing, timing, year dispatch). Skim it once, then ignore it. |
 | `Cargo.toml` | Intentionally tiny: no dependencies. |
 
@@ -43,21 +44,23 @@ cargo test
 
 | File | Tracked in git? | Content |
 |---|---|---|
-| `y_2026/input_dayN.txt` | **No** (git-ignored) | Your personal puzzle input. AoC asks that inputs are not shared. Download it from the puzzle page and save it here. |
-| `y_2026/input_dayN_test.txt` | **No** (git-ignored) | The small example from the puzzle text, used by `--test`. Optional: the same example is asserted by the inline tests in `dayN.rs`, which are tracked. |
+| `src/y_2026/input_dayN.txt` | **No** (git-ignored) | Your personal puzzle input. AoC asks that inputs are not shared. Download it from the puzzle page and save it here. |
+| `src/y_2026/input_dayN_test.txt` | **No** (git-ignored) | The small example from the puzzle text, used by `--test`. Optional: the same example is asserted by the inline tests in `dayN.rs`, which are tracked. |
 
 ## Principles
 
 1. **The framework does plumbing, the day file teaches the algorithm.**
    `main.rs` reads the file, runs the parts, and prints answers with timing.
    A `dayN.rs` should contain only what is specific to that puzzle.
-2. **Each day exposes two functions:** `pub fn part1(input: &str) -> T` and
-   `pub fn part2(input: &str) -> T`. They are pure (text in, answer out), so
-   they are easy to test and to reason about. `T` is a concrete number type
-   (`u64`, `i64`, …), not a string.
+2. **Each day exposes three functions:** `pub fn parse(input: &str) -> D`,
+   `pub fn part1(data: &D) -> T` and `pub fn part2(data: &D) -> T`. `parse`
+   runs **once** (called from the year's `mod.rs`) and turns the raw text into
+   typed data; both parts then *borrow* that data, so nothing is parsed twice.
+   The parts are pure (data in, answer out), so they are easy to test. `T` is a
+   concrete number type (`u64`, `i64`, ...), not a string.
 3. **Parsing stays in the day file.** The runner passes the raw text and each
-   day parses it. Parsing (`lines()`, `split`, `parse`, iterators) is a core
-   Rust skill, so it should be visible, not hidden.
+   day's `parse` handles it. Parsing (`lines()`, `split`, `parse`, iterators)
+   is a core Rust skill, so it should be visible, not hidden.
 4. **Examples are inline tests.** The example from the puzzle lives in a
    `#[cfg(test)]` module next to the code and is asserted with `assert_eq!`.
    Write the part 1 example test *first*, then make it pass.
@@ -74,18 +77,19 @@ cargo test
 
 ## Adding a new day
 
-1. Create `y_2026/dayN.rs` with `part1` / `part2` (copy `day1.rs` as a template).
-2. In `y_2026/mod.rs`, add `mod dayN;` and a `match` arm in `run`:
+1. Copy the template `src/y_1900/day0.rs` to `src/y_2026/dayN.rs` (it has the docstring, `parse`, `part1` / `part2` and a test module to fill in; its comments explain borrowing, `iter`, and `expect`).
+2. In `src/y_2026/mod.rs`, add `mod dayN;` and a `match` arm in `run`:
    ```rust
    N => {
-       crate::run_part("sol 1", dayN::part1, input);
-       crate::run_part("sol 2", dayN::part2, input);
+       let data = dayN::parse(input);
+       crate::run_part("sol 1", || dayN::part1(&data));
+       crate::run_part("sol 2", || dayN::part2(&data));
    }
    ```
 
-(A new year works the same way: a new `y_YYYY/` folder with a `mod.rs`, plus
-one `#[path]` module line and one `match` arm in `src/main.rs`.)
-3. Save the example as `y_2026/input_dayN_test.txt` and your input as `y_2026/input_dayN.txt` (both git-ignored).
+(A new year works the same way: copy the `src/y_1900/` folder to `src/y_YYYY/`, then add
+one `mod y_YYYY;` line and one `match` arm in `src/main.rs`.)
+3. Save the example as `src/y_2026/input_dayN_test.txt` and your input as `src/y_2026/input_dayN.txt` (both git-ignored).
 4. Write the example test, implement, run the quality gates.
 5. Add the day to the table in the root `README.md`.
 
@@ -93,6 +97,7 @@ one `#[path]` module line and one `match` arm in `src/main.rs`.)
 
 | Day | Concepts |
 |---|---|
+| 0 (template) | `Result`/`Option` and `expect` (panic on failure), borrowing a slice `&[T]`, `iter()` vs `into_iter()`, `copied()` |
 | 1 | `&str` and `String`, `lines()`, `parse`, `HashMap` and the `entry` API, `Vec`, sorting with a key, iterator chains (`take`, `map`, `rev`, `product`), unit tests |
 
 *(This table grows as new days introduce new ideas.)*

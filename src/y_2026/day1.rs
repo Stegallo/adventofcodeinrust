@@ -6,12 +6,14 @@
 //!
 //! Approach: count how many times each ID occurs (a `HashMap`), rank the IDs by
 //! that count, then take the product of the first / last three.
+//!
+//! `parse` does the counting and ranking once; both parts reuse its result.
 
 use std::cmp::Reverse;
 use std::collections::HashMap;
 
 /// Parse the input and return `(id, count)` pairs, most frequent first.
-fn ranked_by_frequency(input: &str) -> Vec<(u64, usize)> {
+pub fn parse(input: &str) -> Vec<(u64, usize)> {
     // `HashMap<id, count>`: `entry(id).or_insert(0)` hands back a mutable
     // reference to the id's counter (creating it at 0 the first time), and
     // `*... += 1` increments through that reference.
@@ -31,17 +33,13 @@ fn ranked_by_frequency(input: &str) -> Vec<(u64, usize)> {
 }
 
 /// Product of the three most frequent IDs.
-pub fn part1(input: &str) -> u64 {
-    ranked_by_frequency(input)
-        .iter()
-        .take(3)
-        .map(|&(id, _count)| id)
-        .product()
+pub fn part1(ranked: &[(u64, usize)]) -> u64 {
+    ranked.iter().take(3).map(|&(id, _count)| id).product()
 }
 
 /// Product of the three least frequent IDs.
-pub fn part2(input: &str) -> u64 {
-    ranked_by_frequency(input)
+pub fn part2(ranked: &[(u64, usize)]) -> u64 {
+    ranked
         .iter()
         .rev() // the ranking is most-frequent-first, so walk it backwards
         .take(3)
@@ -59,11 +57,11 @@ mod tests {
 
     #[test]
     fn part1_example() {
-        assert_eq!(part1(EXAMPLE), 186276); // 76 * 57 * 43
+        assert_eq!(part1(&parse(EXAMPLE)), 186276); // 76 * 57 * 43
     }
 
     #[test]
     fn part2_example() {
-        assert_eq!(part2(EXAMPLE), 193050); // 45 * 78 * 55
+        assert_eq!(part2(&parse(EXAMPLE)), 193050); // 45 * 78 * 55
     }
 }

@@ -1,5 +1,5 @@
 # One runner crate for every year: `cargo run --release -- --year 2026 --day 1`.
-# The puzzle solutions live in the `y_YYYY/` folders next to this file.
+# The puzzle solutions live in the `src/y_YYYY/` folders.
 # The older standalone per-day crates (2015, 2022) are excluded.
 [package]
 name = "aoc"

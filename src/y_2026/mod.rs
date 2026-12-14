@@ -9,8 +9,9 @@ mod day1;
 pub fn run(day: u32, input: &str) {
     match day {
         1 => {
-            crate::run_part("sol 1", day1::part1, input);
-            crate::run_part("sol 2", day1::part2, input);
+            let data = day1::parse(input); // parse ONCE...
+            crate::run_part("sol 1", || day1::part1(&data)); // ...share the data
+            crate::run_part("sol 2", || day1::part2(&data));
         }
         _ => panic!("2026 day {day} is not implemented yet"),
     }

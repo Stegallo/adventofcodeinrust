@@ -8,16 +8,15 @@
 //! `part1` / `part2`, print the answers with timing -- so that every `dayN.rs`
 //! can focus on the algorithm.
 
-// The solutions live in `y_YYYY/` folders at the repo root, outside `src/`,
-// so each year module is pointed at its folder explicitly.
-#[path = "../y_2026/mod.rs"]
+// One module per year; each lives in `src/y_YYYY/` (its entry point is `mod.rs`).
+mod y_1900; // template year, see y_1900/day0.rs
 mod y_2026;
 
 use std::time::Instant;
 
 /// Read the raw puzzle text for `year`/`day` (the `_test` file when `test` is set).
 ///
-/// The files live in the year's folder (`y_2026/input_day1.txt`), found via
+/// The files live in the year's folder (`src/y_2026/input_day1.txt`), found via
 /// `CARGO_MANIFEST_DIR` so the program works from any working directory.
 ///
 /// Each day receives the text as a plain `&str` and parses it itself: parsing
@@ -25,7 +24,7 @@ use std::time::Instant;
 fn read_input(year: u32, day: u32, test: bool) -> String {
     let suffix = if test { "_test" } else { "" };
     let path = format!(
-        "{}/y_{year}/input_day{day}{suffix}.txt",
+        "{}/src/y_{year}/input_day{day}{suffix}.txt",
         env!("CARGO_MANIFEST_DIR")
     );
     let text =
@@ -43,10 +42,11 @@ fn flag_value(args: &[String], name: &str) -> u32 {
         .unwrap_or_else(|| panic!("usage: cargo run -- --year YYYY --day N [--test]"))
 }
 
-/// Run one part, printing its answer and how long it took.
-fn run_part<T: std::fmt::Display>(label: &str, part: impl Fn(&str) -> T, input: &str) {
+/// Run one part (a closure that captures the parsed data), printing its
+/// answer and how long it took. Parsing is therefore not part of the timing.
+fn run_part<T: std::fmt::Display>(label: &str, part: impl FnOnce() -> T) {
     let start = Instant::now();
-    let answer = part(input);
+    let answer = part();
     println!("{label}: {answer}  (time taken: {:?})", start.elapsed());
 }
 
@@ -58,6 +58,7 @@ fn main() {
 
     let input = read_input(year, day, test);
     match year {
+        1900 => y_1900::run(day, &input),
         2026 => y_2026::run(day, &input),
         _ => panic!("year {year} is not implemented yet"),
     }
