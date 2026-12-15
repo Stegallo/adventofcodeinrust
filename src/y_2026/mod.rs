@@ -5,6 +5,7 @@
 
 mod day1;
 mod day2;
+mod day3;
 
 /// Run both parts of `day` on `input`, printing answers and timings.
 pub fn run(day: u32, input: &str) {
@@ -18,6 +19,11 @@ pub fn run(day: u32, input: &str) {
             let data = day2::parse(input);
             crate::run_part("sol 1", || day2::part1(&data));
             crate::run_part("sol 2", || day2::part2(&data));
+        }
+        3 => {
+            let data = day3::parse(input);
+            crate::run_part("sol 1", || day3::part1(&data));
+            crate::run_part("sol 2", || day3::part2(&data));
         }
         _ => panic!("2026 day {day} is not implemented yet"),
     }
