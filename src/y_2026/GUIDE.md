@@ -99,5 +99,6 @@ one `mod y_YYYY;` line and one `match` arm in `src/main.rs`.)
 |---|---|
 | 0 (template) | `Result`/`Option` and `expect` (panic on failure), borrowing a slice `&[T]`, `iter()` vs `into_iter()`, `copied()` |
 | 1 | `&str` and `String`, `lines()`, `parse`, `HashMap` and the `entry` API, `Vec`, sorting with a key, iterator chains (`take`, `map`, `rev`, `product`), unit tests |
+| 2 | `const` and `&str` constants, `chars()` and `Option` (`find`), unsigned `usize` arithmetic (no negatives, so Python's wrapping `%` needs care), `for &x in slice`, arrays of tuples as test tables, `sort_by_key` + `Reverse` on a copy (`to_vec`) |
 
 *(This table grows as new days introduce new ideas.)*
